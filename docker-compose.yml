@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  apk-builder:
+    build:
+      context: .
+      dockerfile: Dockerfile.build
+    volumes:
+      - ./bin:/app/bin
+      - ./.buildozer:/app/.buildozer
+    environment:
+      - JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64
+      - ANDROID_SDK_ROOT=/root/.android/sdk
+      - ANDROID_NDK_ROOT=/root/.android/sdk/ndk/25.1.8937393
+    working_dir: /app
+    command: buildozer android debug

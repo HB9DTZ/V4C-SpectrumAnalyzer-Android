@@ -1,0 +1,47 @@
+FROM ubuntu:22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y \
+    openjdk-11-jdk \
+    python3 python3-pip \
+    git wget curl unzip \
+    build-essential \
+    libssl-dev libffi-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Android SDK
+ENV ANDROID_SDK_ROOT=/root/.android/sdk
+ENV ANDROID_NDK_ROOT=${ANDROID_SDK_ROOT}/ndk/25.1.8937393
+ENV PATH=${ANDROID_SDK_ROOT}/tools:${ANDROID_SDK_ROOT}/tools/bin:${ANDROID_SDK_ROOT}/platform-tools:${PATH}
+ENV JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64
+
+RUN mkdir -p ${ANDROID_SDK_ROOT}
+WORKDIR ${ANDROID_SDK_ROOT}
+
+# Download Android SDK Command Line Tools
+RUN wget -q https://dl.google.com/android/repository/commandlinetools-linux-9477386_latest.zip && \
+    unzip -q commandlinetools-linux-9477386_latest.zip && \
+    rm commandlinetools-linux-9477386_latest.zip && \
+    mv cmdline-tools latest && \
+    mkdir -p cmdline-tools && \
+    mv latest cmdline-tools/
+
+# Install SDK components
+RUN yes | ${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager --sdk_root=${ANDROID_SDK_ROOT} \
+    "platform-tools" \
+    "build-tools;30.0.3" \
+    "platforms;android-30" \
+    "platforms;android-29" \
+    "platforms;android-28" \
+    "platforms;android-27" \
+    "platforms;android-26" \
+    "ndk;25.1.8937393"
+
+# Install Python dependencies
+RUN pip3 install --upgrade pip setuptools wheel && \
+    pip3 install kivy buildozer cython numpy pexpect
+
+WORKDIR /app
+
+CMD ["buildozer", "android", "debug"]
