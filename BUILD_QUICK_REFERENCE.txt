@@ -1,0 +1,96 @@
+# QUICK BUILD COMMANDS
+
+## APK BUILD - ONE COMMAND
+
+### Docker (Recommended - Windows/Mac/Linux)
+```bash
+cd C:\Users\BAKOM\source\V4C-SpectrumAnalyzer-Android
+docker-compose up
+```
+**Result:** `C:\Users\BAKOM\source\V4C-SpectrumAnalyzer-Android\bin\v4canalyzer-0.2.0-debug.apk`
+
+---
+
+## APK Installation
+
+### Via USB
+```bash
+adb devices
+adb install bin\v4canalyzer-0.2.0-debug.apk
+```
+
+### Launch App
+```bash
+adb shell am start -n org.v4c.v4canalyzer/.SpectrumAnalyzerApp
+```
+
+### View Logs
+```bash
+adb logcat | grep python
+```
+
+---
+
+## APK Specifications
+
+| Property | Value |
+|----------|-------|
+| **Filename** | v4canalyzer-0.2.0-debug.apk |
+| **Package** | org.v4c.v4canalyzer |
+| **Version** | 0.2.0 |
+| **Size** | ~70 MB |
+| **Min Android** | 8.0 (API 26) |
+| **Max Android** | 11.0 (API 30) |
+| **Architectures** | ARMv7, ARM64 |
+
+---
+
+## Full Path Reference
+
+```
+PROJECT:   C:\Users\BAKOM\source\V4C-SpectrumAnalyzer-Android
+SOURCE:    C:\Users\BAKOM\source\V4C-SpectrumAnalyzer-Android\main.py
+CONFIG:    C:\Users\BAKOM\source\V4C-SpectrumAnalyzer-Android\buildozer.spec
+BUILD:     C:\Users\BAKOM\source\V4C-SpectrumAnalyzer-Android\Dockerfile.build
+OUTPUT:    C:\Users\BAKOM\source\V4C-SpectrumAnalyzer-Android\bin\
+```
+
+---
+
+## Analyzer Connection
+
+**Default Configuration:**
+- IP: 192.168.27.236
+- Port: 5025
+- Protocol: SCPI over TCP
+
+**To Change IP:** Edit main.py line ~27
+```python
+def __init__(self, queue, settings, ip="192.168.27.236", port=5025):
+```
+
+---
+
+## Documentation
+
+| File | Purpose |
+|------|---------|
+| DOCKER_QUICKSTART.md | 5-min Docker setup |
+| DOCKER_BUILD_GUIDE.md | Detailed Docker guide |
+| ANDROID_QUICK_START.md | Local build quick start |
+| ANDROID_BUILD_GUIDE.md | Detailed build guide |
+| APK_BUILD_REFERENCE.md | Complete APK reference |
+| README_ANDROID.md | Android app architecture |
+
+---
+
+## First-Time Setup (Docker Method)
+
+1. Install Docker Desktop: https://www.docker.com/products/docker-desktop
+2. Run: `docker-compose up`
+3. Wait 30-45 minutes
+4. Find APK: `bin\v4canalyzer-0.2.0-debug.apk`
+5. Install: `adb install bin\v4canalyzer-0.2.0-debug.apk`
+
+**Total time:** ~40 minutes (mostly automated)
+
